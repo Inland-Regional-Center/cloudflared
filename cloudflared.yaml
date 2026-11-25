@@ -1,0 +1,37 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.1
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --metrics-update-freq 5s run
+    environment:
+      TUNNEL_TOKEN_FILE: /run/secrets/cf_tunnel_on-prem-apps
+    secrets:
+      - cf_tunnel_on-prem-apps
+    ports:
+      - target: 2000
+        published: 2000
+        mode: host
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "3"
+    deploy:
+      mode: global
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+      update_config:
+        failure_action: rollback
+        parallelism: 1
+        delay: 1m
+        monitor: 30s
+      restart_policy:
+        condition: any
+
+secrets:
+  cf_tunnel_on-prem-apps:
+    external: true

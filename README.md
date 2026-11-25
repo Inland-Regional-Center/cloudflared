@@ -1,0 +1,1 @@
+[cloudflared](https://github.com/cloudflare/cloudflared) Swarm deployment for use with [SwarmCD](https://github.com/m-adawi/swarm-cd).
