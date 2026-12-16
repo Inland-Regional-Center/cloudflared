@@ -26,7 +26,6 @@ services:
           memory: 256M
       update_config:
         failure_action: rollback
-        order: start-first
         parallelism: 1
         delay: 30s
         monitor: 30s
